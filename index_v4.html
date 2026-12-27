@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دروس رابعة ابتدائي — علوم ودراسات</title>
+<meta name="description" content="دروس الصف الرابع الابتدائي في العلوم والدراسات الاجتماعية، من منهج وزارة التربية والتعليم المصرية ٢٠٢٦/٢٠٢٧، كل درس في فيديو.">
+<meta property="og:title" content="دروس رابعة ابتدائي — علوم ودراسات">
+<meta property="og:description" content="كل درس في فيديو، من منهج وزارة التربية والتعليم ٢٠٢٦/٢٠٢٧.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --navy:#12263a; --navy2:#1b3a56; --cream:#f7f2e7; --paper:#fffdf7;
+    --green:#289664; --green2:#1a6a46; --amber:#e29c34; --ink:#12263a;
+    --muted:#7b8794; --line:#e6ddc9; --red:#c84c44;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.7;
+  }
+  a{color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+
+  header.hero{
+    background:linear-gradient(160deg,#12263a 0%,#1b3a56 100%);
+    color:#fff; padding:34px 0 26px; border-bottom:6px solid var(--green);
+  }
+  .hero h1{margin:0 0 6px;font-size:30px;font-weight:800;letter-spacing:0}
+  .hero p{margin:0;color:#b9cfdd;font-size:15px}
+  .hero .tag{
+    display:inline-block;margin-top:14px;padding:5px 14px;border-radius:999px;
+    background:rgba(255,255,255,.10);color:var(--amber);font-size:13px
+  }
+
+  nav.tabs{
+    position:sticky;top:0;z-index:20;background:var(--cream);
+    border-bottom:1px solid var(--line);padding:10px 0;
+  }
+  nav.tabs .wrap{display:flex;gap:10px}
+  nav.tabs button{
+    flex:1;font:inherit;font-weight:700;font-size:16px;cursor:pointer;
+    padding:12px 10px;border-radius:14px;border:1px solid var(--line);
+    background:var(--paper);color:var(--ink);transition:.15s;
+  }
+  nav.tabs button[aria-selected="true"]{
+    background:var(--navy);color:#fff;border-color:var(--navy)
+  }
+
+  main{padding:22px 0 40px}
+  section[hidden]{display:none}
+
+  .unit{margin:0 0 26px}
+  .unit-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .unit-head h2{margin:0;font-size:20px;font-weight:800}
+  .unit-head .pages{color:var(--muted);font-size:13px}
+  .unit-head .bar{flex:1;height:2px;background:var(--line);border-radius:2px;min-width:30px}
+
+  .lesson{
+    display:flex;align-items:center;gap:14px;background:var(--paper);
+    border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin:9px 0;
+  }
+  .lesson .num{
+    flex:0 0 auto;min-width:46px;height:46px;border-radius:12px;
+    display:grid;place-items:center;font-weight:800;font-size:15px;
+    background:#eef3f0;color:var(--green2);padding:0 6px;
+  }
+  .lesson .t{flex:1;min-width:0}
+  .lesson .t b{display:block;font-size:16px;font-weight:700}
+  .lesson .t span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .lesson .go{
+    flex:0 0 auto;font:inherit;font-weight:700;font-size:13px;cursor:pointer;
+    border:0;border-radius:999px;padding:9px 16px;background:var(--green);color:#fff
+  }
+  .lesson .soon{
+    flex:0 0 auto;font-size:12px;color:var(--muted);border:1px dashed var(--line);
+    border-radius:999px;padding:7px 13px;white-space:nowrap
+  }
+  .player{margin:0 0 14px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .player video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+  .player .cap{padding:10px 14px;background:var(--paper);color:var(--muted);font-size:13px}
+  .player .cap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .player .cap .acts{display:flex;gap:8px}
+  .player .cap a{
+    display:inline-block;padding:6px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--cream);color:var(--navy);font-size:13px;font-weight:700;text-decoration:none
+  }
+  .player .cap a.share{background:var(--green);border-color:var(--green);color:#fff}
+
+  .note{
+    background:#fff8e8;border:1px solid #f0dcae;border-radius:14px;
+    padding:12px 15px;font-size:14px;color:#7a5c1d;margin:0 0 20px
+  }
+  footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--green2);text-decoration:none;word-break:break-all}
+
+/* ==== hardened player: no download button, no right-click, no PiP ==== */
+.vp{position:relative;background:#000;line-height:0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.vp video{width:100%;display:block;aspect-ratio:16/9;background:#000;pointer-events:none}
+.vp video::-webkit-media-controls-enclosure,.vp video::-webkit-media-controls-panel{display:none!important}
+.vp-big{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;padding:0;
+  background:rgba(16,41,74,.84);box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;display:grid;place-items:center}
+.vp-big::after{content:"";width:0;height:0;border-left:22px solid #ffc247;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:7px}
+.vp.playing .vp-big{display:none}
+.vp-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:7px;padding:7px 9px;
+  background:rgba(7,17,31,.82);direction:ltr;transition:opacity .22s}
+.vp.idle.playing .vp-bar{opacity:0;pointer-events:none}
+.vp-bar button{flex:0 0 auto;width:34px;height:34px;border:0;border-radius:9px;background:rgba(255,255,255,.20);
+  display:grid;place-items:center;cursor:pointer;padding:0}
+.vp-bar button:active{background:rgba(255,255,255,.28)}
+.vp-bar svg{width:17px;height:17px;fill:#fff;display:block}
+.vp-time,.vp-dur{color:#fff;font:600 11.5px/1 "Cairo",system-ui,sans-serif;min-width:34px;text-align:center;direction:ltr}
+.vp-seek{flex:1 1 auto;min-width:0;height:20px;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.vp-seek::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:rgba(255,255,255,.35)}
+.vp-seek::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#ffc247;margin-top:-4.5px;border:0}
+.vp-seek::-moz-range-track{height:4px;border-radius:3px;background:rgba(255,255,255,.35)}
+.vp-seek::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:#ffc247}
+.vp-msg{position:absolute;inset:0;display:none;place-items:center;color:#fff;background:rgba(10,28,51,.86);pointer-events:none;
+  font:600 13px/1.7 "Cairo",system-ui,sans-serif;text-align:center;padding:16px}
+.vp.err .vp-msg{display:grid}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>دروس رابعة ابتدائي</h1>
+    <p>العلوم والدراسات الاجتماعية — كل درس في فيديو، بالصوت المصري.</p>
+    <div class="tag">منهج وزارة التربية والتعليم، الفصل الدراسي الأول ٢٠٢٦/٢٠٢٧</div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <div class="wrap">
+    <button role="tab" id="tab-sci" aria-controls="p-sci" aria-selected="true">العلوم</button>
+    <button role="tab" id="tab-sst" aria-controls="p-sst" aria-selected="false">الدراسات الاجتماعية</button>
+    <button role="tab" id="tab-ict" aria-controls="p-ict" aria-selected="false">ICT رابعة ابتدائي</button>
+    <button role="tab" id="tab-prep1" aria-controls="p-prep1" aria-selected="false">أولى إعدادي</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <p class="note" id="note">اللي متاح دلوقتي تلاتة وأربعين درس جاهز، ستة وعشرين علوم وأربعتاشر دراسات، وتلات دروس في أولى إعدادي، والباقي بينزل درس ورا درس على نفس الشكل.</p>
+  <section id="p-sci" role="tabpanel" aria-labelledby="tab-sci"></section>
+  <section id="p-sst" role="tabpanel" aria-labelledby="tab-sst" hidden></section>
+  <section id="p-ict" role="tabpanel" aria-labelledby="tab-ict" hidden></section>
+  <section id="p-prep1" role="tabpanel" aria-labelledby="tab-prep1" hidden></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    المنهج من كتاب الوزارة الرسمي للصف الرابع الابتدائي ٢٠٢٦/٢٠٢٧:
+    <a href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf">كتاب العلوم</a>
+    ·
+    <a href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Social_studies_prim4_t1.pdf">كتاب الدراسات الاجتماعية</a>
+  </div>
+</footer>
+
+<script>
+const SCI = [
+  {ch:"الفصل الأول", title:"الطبيعة من حولنا", pages:"ص٦–٢٥", lessons:[
+    {n:"١-١", title:"لنبحث عن الكائنات الحية", page:"ص٦–٧", video:"https://doros-4.surge.sh/media/sci-1-1.mp4", poster:"media/sci-1-1-poster.jpg", dur:"٢:٢٥"},
+    {n:"٢-١", title:"كيف نلاحظ؟", page:"ص٨–١١", video:"https://doros-4.surge.sh/media/sci-2-1.mp4", poster:"media/sci-2-1-poster.jpg", dur:"٢:٢٢"},
+    {n:"٣-١", title:"ألوان وأشكال الكائنات الحية", page:"ص١٢–١٥", video:"https://doros-4.surge.sh/media/sci-3-1.mp4", poster:"media/sci-3-1-poster.jpg", dur:"٢:١٠"},
+    {n:"٤-١", title:"أماكن مختلفة، كائنات حية مختلفة", page:"ص١٦–١٩", video:"https://doros-4.surge.sh/media/sci-4-1.mp4", poster:"media/sci-4-1-poster.jpg", dur:"٢:١٥"},
+    {n:"٥-١", title:"الكائنات الحية الصحراوية", page:"ص٢٠–٢٥", video:"https://doros-4.surge.sh/media/sci-5-1.mp4", poster:"media/sci-5-1-poster.jpg", dur:"٢:١٧"}
+  ]},
+  {ch:"الفصل الثاني", title:"كيف تنمو الحشرات؟", pages:"ص٢٦–٣٥", lessons:[
+    {n:"١-٢", title:"البيض واليرقات", page:"ص٢٦–٢٨", video:"https://doros-4.surge.sh/media/sci-1-2.mp4", poster:"media/sci-1-2-poster.jpg", dur:"٢:٠٦"},
+    {n:"٢-٢", title:"الشرنقة والحشرات البالغة", page:"ص٢٩–٣١", video:"https://doros-4.surge.sh/media/sci-2-2.mp4", poster:"media/sci-2-2-poster.jpg", dur:"٢:٢٨"},
+    {n:"٣-٢", title:"تركيب جسم الحشرات البالغة", page:"ص٣٢–٣٥", video:"https://doros-4.surge.sh/media/sci-3-2-tarkeeb-jism-alhasharat.mp4", poster:"media/sci-3-2-tarkeeb-jism-alhasharat-poster.jpg", dur:"٢:١٢"}
+  ]},
+  {ch:"الفصل الثالث", title:"كيف تنمو النباتات؟", pages:"ص٣٦–٤٩", lessons:[
+    {n:"١-٣", title:"زراعة البذور", page:"ص٣٦–٣٧", video:"https://doros-4.surge.sh/media/sci-1-3.mp4", poster:"media/sci-1-3-poster.jpg", dur:"١:٤٨"},
+    {n:"٢-٣", title:"بعد الإنبات", page:"ص٣٨–٤١", video:"https://doros-4.surge.sh/media/sci-2-3-baad-al-inbat.mp4", poster:"media/sci-2-3-baad-al-inbat-poster.jpg", dur:"٢:٠٧"},
+    {n:"٣-٣", title:"الأزهار والثمار", page:"ص٤٢–٤٥", video:"https://doros-4.surge.sh/media/sci-3-3-al-azhar-wal-thimar.mp4", poster:"media/sci-3-3-al-azhar-wal-thimar-poster.jpg", dur:"١:٥٢"},
+    {n:"٤-٣", title:"أجزاء النبات", page:"ص٤٦–٤٩", video:"https://doros-4.surge.sh/media/sci-4-3-ajzaa-al-nabat.mp4", poster:"media/sci-4-3-ajzaa-al-nabat-poster.jpg", dur:"١:٥٧"}
+  ]},
+  {ch:"الفصل الرابع", title:"خصائص الضوء", pages:"ص٥٠–٦٧", lessons:[
+    {n:"١-٤", title:"كيف ينتقل ضوء الشمس؟", page:"ص٥٠–٥١", video:"https://doros-4.surge.sh/media/sci-1-4.mp4", poster:"media/sci-1-4-poster.jpg", dur:"١:٥٤"},
+    {n:"٢-٤", title:"تجميع الضوء", page:"ص٥٢–٥٥", video:"https://doros-4.surge.sh/media/sci-2-4.mp4", poster:"media/sci-2-4-poster.jpg", dur:"٢:٠٥"},
+    {n:"٣-٤", title:"الظلال والشمس (١)", page:"ص٥٦–٥٧", video:"https://doros-4.surge.sh/media/sci-3-4.mp4", poster:"media/sci-3-4-poster.jpg", dur:"١:٥٥"},
+    {n:"٤-٤", title:"الظلال والشمس (٢)", page:"ص٥٨–٦١", video:"https://doros-4.surge.sh/media/sci-4-4.mp4", poster:"media/sci-4-4-poster.jpg", dur:"٢:١١"},
+    {n:"٥-٤", title:"الشمس والظل", page:"ص٦٢–٦٧", video:"https://doros-4.surge.sh/media/sci-5-4-al-shams-wal-zill.mp4", poster:"media/sci-5-4-al-shams-wal-zill-poster.jpg", dur:"١:٤٩"}
+  ]},
+  {ch:"الفصل الخامس", title:"خصائص الصوت", pages:"ص٦٨–٧٧", lessons:[
+    {n:"١-٥", title:"كيف ينتج الصوت؟", page:"ص٦٨–٦٩", video:"https://doros-4.surge.sh/media/sci-5-1-kayf-yantij-al-sawt.mp4", poster:"media/sci-5-1-kayf-yantij-al-sawt-poster.jpg", dur:"٢:٠٢"},
+    {n:"٢-٥", title:"شدة الصوت والاهتزاز", page:"ص٧٠–٧٥", video:"https://doros-4.surge.sh/media/sci-2-5-shiddat-al-sawt-wal-ihtizaz.mp4", poster:"media/sci-2-5-shiddat-al-sawt-wal-ihtizaz-poster.jpg", dur:"٢:٠٦"},
+    {n:"٣-٥", title:"كيف ينتقل الصوت؟", page:"ص٧٦–٧٧", video:"https://doros-4.surge.sh/media/sci-3-5-kayf-yantaqil-al-sawt.mp4", poster:"media/sci-3-5-kayf-yantaqil-al-sawt-poster.jpg", dur:"١:٣٩"}
+  ]},
+  {ch:"الفصل السادس", title:"قوة الرياح", pages:"ص٧٨–٨٣", lessons:[
+    {n:"١-٦", title:"السيارات التي تعمل بقوة الرياح", page:"ص٧٨–٧٩", video:"https://doros-4.surge.sh/media/sci-6-1-sayarat-al-riyah.mp4", poster:"media/sci-6-1-sayarat-al-riyah-poster.jpg", dur:"١:٥٨"},
+    {n:"٢-٦", title:"حجم الشراع", page:"ص٨٠–٨٣", video:"https://doros-4.surge.sh/media/sci-6-2-hajm-al-shiraa.mp4", poster:"media/sci-6-2-hajm-al-shiraa-poster.jpg", dur:"٢:١٩"}
+  ]},
+  {ch:"الفصل السابع", title:"قوة المطاط", pages:"ص٨٤–٩١", lessons:[
+    {n:"١-٧", title:"السيارات التي تعمل بقوة المطاط", page:"ص٨٤–٨٥", video:"https://doros-4.surge.sh/media/sci-7-1-sayarat-al-matat.mp4", poster:"media/sci-7-1-sayarat-al-matat-poster.jpg", dur:"٢:١٢"},
+    {n:"٢-٧", title:"قوة الأشرطة المطاطية", page:"ص٨٦–٩١", video:"https://doros-4.surge.sh/media/sci-7-2-quwat-al-ashrita-al-matatiya.mp4", poster:"media/sci-7-2-quwat-al-ashrita-al-matatiya-poster.jpg", dur:"٢:٠٢"}
+  ]},
+  {ch:"الفصل الثامن", title:"التربة والماء والحياة في مصر", pages:"ص٩٢–", lessons:[
+    {n:"١-٨", title:"العلاقة بين اليابسة والماء", page:"ص٩٢–٩٥", video:"https://doros-4.surge.sh/media/sci-8-1-al-alaqa-bayn-al-yabisa-wal-maa.mp4", poster:"media/sci-8-1-al-alaqa-bayn-al-yabisa-wal-maa-poster.jpg", dur:"٢:١٢"},
+    {n:"٢-٨", title:"نقل التماثيل الحجرية الضخمة", page:"ص٩٦–", video:"https://doros-4.surge.sh/media/sci-8-2-naql-al-tamathil-al-hajariya.mp4", poster:"media/sci-8-2-naql-al-tamathil-al-hajariya-poster.jpg", dur:"١:٥٢"}
+  ]}
+];
+
+const SST = [
+  {unit:"الوحدة الأولى", title:"اتجاهاتنا ترسم خطواتنا", lessons:[
+    {n:"١", title:"الأماكن والاتجاهات من حولنا", page:"ص١٠–١٩", video:"https://doros-4.surge.sh/media/sst-1-1-al-amakin-wal-ittijahat.mp4", poster:"media/sst-1-1-al-amakin-wal-ittijahat-poster.jpg", dur:"٢:٢٩"},
+    {n:"٢", title:"الخريطة في حياتنا", page:"ص٢٠–٢٤", video:"https://doros-4.surge.sh/media/sst-1-2-al-kharita-fi-hayatna.mp4", poster:"media/sst-1-2-al-kharita-fi-hayatna-poster.jpg", dur:"٢:٣٢"},
+    {n:"٣", title:"تطور الخريطة", page:"ص٢٥–٣٠", video:"https://doros-4.surge.sh/media/sst-1-3.mp4", poster:"media/sst-1-3-poster.jpg", dur:"٢:٤٧"},
+    {n:"٤", title:"مصادر جمع المعلومات", page:"ص٣١–٣٧", video:"https://doros-4.surge.sh/media/sst-1-4.mp4", poster:"media/sst-1-4-poster.jpg", dur:"٢:٣٣"}
+  ]},
+  {unit:"الوحدة الثانية", title:"مدينتنا وحياتنا اليومية", lessons:[
+    {n:"١", title:"كيف تبدو مدينتنا؟", page:"ص٣٨–٤٥", video:"https://doros-4.surge.sh/media/sst-2-1.mp4", poster:"media/sst-2-1-poster.jpg", dur:"٢:٤١"},
+    {n:"٢", title:"تطور مدينتنا", page:"ص٤٦–٥٠", video:"https://doros-4.surge.sh/media/sst-2-2.mp4", poster:"media/sst-2-2-poster.jpg", dur:"٢:٢١"},
+    {n:"٣", title:"الأماكن الخدمية في مدينتنا", page:"ص٥١–٥٧", video:"https://doros-4.surge.sh/media/sst-2-3.mp4", poster:"media/sst-2-3-poster.jpg", dur:"٣:٠٦"},
+    {n:"٤", title:"مدينتنا في المستقبل", page:"ص٥٨–٦١", video:"https://doros-4.surge.sh/media/sst-2-4.mp4", poster:"media/sst-2-4-poster.jpg", dur:"٢:٣٠"},
+    {n:"٥", title:"أين تقع محافظتي؟", page:"ص٦٢–٧٠", video:"https://doros-4.surge.sh/media/sst-2-5-ayn-taqa-mohafazati.mp4", poster:"media/sst-2-5-ayn-taqa-mohafazati-poster.jpg", dur:"٢:١٧"},
+  ]},
+  {unit:"الوحدة الثالثة", title:"مصر وطننا", lessons:[
+    {n:"١", title:"عَلَم وطننا مصر", page:"ص٧٢–٧٧", video:"https://doros-4.surge.sh/media/sst-3-1-alam-watanna-misr.mp4", poster:"media/sst-3-1-alam-watanna-misr-poster.jpg", dur:"٢:٠٢"},
+    {n:"٢", title:"مصر على خريطة العالم", page:"ص٧٨–٨٣", video:"https://doros-4.surge.sh/media/sst-3-2-misr-ala-kharitat-al-alam.mp4", poster:"media/sst-3-2-misr-ala-kharitat-al-alam-poster.jpg", dur:"٣:١٩"},
+    {n:"٣", title:"تضاريس أرضنا الجميلة", page:"ص٨٤–٨٩", video:"https://doros-4.surge.sh/media/sst-3-3-tadaris-ardna-al-gamila.mp4", poster:"media/sst-3-3-tadaris-ardna-al-gamila-poster.jpg", dur:"٢:٣٨"},
+    {n:"٤", title:"ثروات مصر الطبيعية والبشرية", page:"ص٩٠–٩٧", video:"https://doros-4.surge.sh/media/sst-3-4-tharwat-misr-al-tabieya-wal-bashareya.mp4", poster:"media/sst-3-4-tharwat-misr-al-tabieya-wal-bashareya-poster.jpg", dur:"٢:٤٧"},
+    {n:"٥", title:"المعالم التاريخية في مصر", page:"ص٩٨–١٠٤", video:"https://doros-4.surge.sh/media/sst-3-5-al-ma3alim-al-tarikhiya-fi-misr.mp4", poster:"media/sst-3-5-al-ma3alim-al-tarikhiya-fi-misr-poster.jpg", dur:"٢:٥٢"}
+  ]}
+];
+
+const ICT = [
+  {unit:"الجزء الأول", title:"ملحقات الكمبيوتر والشبكات", lessons:[
+    {n:"١-١", title:"ملحقات الكمبيوتر — Accessories Devices of Computer", video:"media/ict-p1-l1-v2.mp4", poster:"media/ict-p1-l1-v2-poster.jpg", dur:"٣:٤٨"},
+    {n:"٢-١", title:"الشبكات وأنواعها — Networks and their Types", video:"media/ict-p1-l2-v2.mp4", poster:"media/ict-p1-l2-v2-poster.jpg", dur:"٣:٠٧"},
+    {n:"٣-١", title:"أنظمة الاتصال الذكية — Smart Communication Systems", video:"media/ict-p1-l3-v2.mp4", poster:"media/ict-p1-l3-v2-poster.jpg", dur:"٣:٠١"},
+    {n:"٤-١", title:"مشاكل الإنترنت وحلولها — Internet Connection Problems", video:"media/ict-p1-l4-v2.mp4", poster:"media/ict-p1-l4-v2-poster.jpg", dur:"٣:٠٩"}
+  ]},
+  {unit:"الجزء التاني", title:"حماية البيانات والإنترنت", lessons:[
+    {n:"١-٢", title:"طرق حماية البيانات — Methods of Data Protection", video:"media/ict-p2-l1-v2.mp4", poster:"media/ict-p2-l1-v2-poster.jpg", dur:"٢:٣٦"},
+    {n:"٢-٢", title:"إدارة كلمات السر — Password Management", video:"media/ict-p2-l2-v2.mp4", poster:"media/ict-p2-l2-v2-poster.jpg", dur:"٢:٣٣"},
+    {n:"٣-٢", title:"المواقع المزيفة — Fraudulent Web Sites", video:"media/ict-p2-l3-v2.mp4", poster:"media/ict-p2-l3-v2-poster.jpg", dur:"٢:١٨"},
+    {n:"٤-٢", title:"حقوق الملكية — Copyrights", video:"media/ict-p2-l4-v2.mp4", poster:"media/ict-p2-l4-v2-poster.jpg", dur:"٢:٣٦"},
+    {n:"٥-٢", title:"الأمان الوقائي واختيار المصادر — Preventive Security", video:"media/ict-p2-l5-v2.mp4", poster:"media/ict-p2-l5-v2-poster.jpg", dur:"٢:٢٣"},
+    {n:"٦-٢", title:"توثيق المعلومات — Citing Information", video:"media/ict-p2-l6-v2.mp4", poster:"media/ict-p2-l6-v2-poster.jpg", dur:"٢:٠٦"}
+  ]}
+];
+
+const PREP1 = [
+  {unit:"الوحدة الأولى", title:"الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة", lessons:[
+    {n:"١", title:"قارة إفريقيا (الموقع والكشوف الجغرافية) — Africa: Location &amp; Geographical Discoveries", page:"ص٨–١٣", video:"media/prep1-sst-u1-l1.mp4", poster:"media/prep1-sst-u1-l1-poster.jpg", dur:"٣:٢٢"},
+    {n:"٢", title:"مظاهر سطح قارة إفريقيا — Surface Features of Africa", page:"ص١٥–١٩", video:"media/prep1-sst-u1-l2.mp4", poster:"media/prep1-sst-u1-l2-poster.jpg", dur:"٢:٥٠"},
+    {n:"٣", title:"نهر النيل والحضارات القديمة في إفريقيا — The Nile &amp; Africa's Ancient Civilisations", page:"ص٢١–٢٤", video:"media/prep1-sst-u1-l3.mp4", poster:"media/prep1-sst-u1-l3-poster.jpg", dur:"٢:٥٦"}
+  ]}
+];
+
+const el = (tag, cls, html) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+
+function lessonRow(l, key){
+  const row = el("div", "lesson");
+  if (key) row.id = key;
+  row.appendChild(el("div", "num", l.n));
+  const t = el("div", "t");
+  t.appendChild(el("b", null, l.title));
+  t.appendChild(el("span", null, l.page ? l.page : ""));
+  row.appendChild(t);
+  if (l.video){
+    const b = el("button", "go", "شغّل الدرس");
+    b.type = "button";
+    b.addEventListener("click", () => openPlayer(l, b));
+    row.appendChild(b);
+  } else {
+    row.appendChild(el("div", "soon", "قريبًا"));
+  }
+  return row;
+}
+
+function buildHardPlayer(src, poster){
+  var ICON={
+    play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+    pause:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+    mute:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>',
+    unmute:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm14.6-.6-1.4 1.4 1.7 1.7-1.7 1.7 1.4 1.4 1.7-1.7 1.7 1.7 1.4-1.4-1.7-1.7 1.7-1.7-1.4-1.4-1.7 1.7z"/></svg>',
+    fs:'<svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>'
+  };
+  function fmt(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x;}
+  var vp=document.createElement('div');vp.className='vp';
+  vp.innerHTML='<video playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback"'+(poster?' poster="'+poster+'"':'')+'></video>'+
+    '<button class="vp-big" type="button" aria-label="\u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u062f\u0631\u0633"></button>'+
+    '<div class="vp-bar">'+
+      '<button class="vp-play" type="button" aria-label="\u062a\u0634\u063a\u064a\u0644">'+ICON.play+'</button>'+
+      '<span class="vp-time">0:00</span>'+
+      '<input class="vp-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="\u0634\u0631\u064a\u0637 \u0627\u0644\u062a\u0642\u062f\u0645">'+
+      '<span class="vp-dur">--:--</span>'+
+      '<button class="vp-mute" type="button" aria-label="\u0643\u062a\u0645 \u0627\u0644\u0635\u0648\u062a">'+ICON.mute+'</button>'+
+      '<button class="vp-fs" type="button" aria-label="\u0634\u0627\u0634\u0629 \u0643\u0627\u0645\u0644\u0629">'+ICON.fs+'</button>'+
+    '</div><div class="vp-msg">\u0645\u0634 \u0642\u0627\u062f\u0631 \u064a\u0634\u063a\u0651\u0644 \u0627\u0644\u0641\u064a\u062f\u064a\u0648. \u0627\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0648\u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.</div>';
+  var v=vp.querySelector('video'),big=vp.querySelector('.vp-big'),
+      bPlay=vp.querySelector('.vp-play'),bMute=vp.querySelector('.vp-mute'),bFs=vp.querySelector('.vp-fs'),
+      seek=vp.querySelector('.vp-seek'),tCur=vp.querySelector('.vp-time'),tDur=vp.querySelector('.vp-dur');
+  var started=false,timer=null;
+  function load(){if(started)return;started=true;v.src=src;v.preload='metadata';}
+  function toggle(){
+    load();
+    if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    else{v.pause();}
+  }
+  function sync(){
+    var playing=!v.paused&&!v.ended;
+    vp.classList.toggle('playing',playing);
+    bPlay.innerHTML=playing?ICON.pause:ICON.play;
+    bPlay.setAttribute('aria-label',playing?'\u0625\u064a\u0642\u0627\u0641 \u0645\u0624\u0642\u062a':'\u062a\u0634\u063a\u064a\u0644');
+    if(v.duration&&isFinite(v.duration)){
+      tDur.textContent=fmt(v.duration);
+      seek.value=Math.round((v.currentTime/v.duration)*1000);
+    }
+    tCur.textContent=fmt(v.currentTime);
+  }
+  function wake(){
+    vp.classList.remove('idle');
+    clearTimeout(timer);
+    timer=setTimeout(function(){if(!v.paused)vp.classList.add('idle');},2200);
+  }
+  v.addEventListener('loadedmetadata',sync);
+  v.addEventListener('timeupdate',sync);
+  v.addEventListener('play',function(){sync();wake();});
+  v.addEventListener('pause',function(){sync();vp.classList.remove('idle');});
+  v.addEventListener('ended',function(){sync();vp.classList.remove('idle');});
+  v.addEventListener('error',function(){if(started)vp.classList.add('err');});
+  big.addEventListener('click',toggle);
+  bPlay.addEventListener('click',toggle);
+  seek.addEventListener('input',function(){if(v.duration)v.currentTime=(seek.value/1000)*v.duration;});
+  bMute.addEventListener('click',function(){v.muted=!v.muted;bMute.innerHTML=v.muted?ICON.unmute:ICON.mute;});
+  bFs.addEventListener('click',function(){
+    if(document.fullscreenElement||document.webkitFullscreenElement){
+      (document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document);
+    }else if(vp.requestFullscreen){vp.requestFullscreen().catch(function(){});}
+    else if(vp.webkitRequestFullscreen){vp.webkitRequestFullscreen();}
+    else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}
+  });
+  vp.addEventListener('mousemove',wake);
+  vp.addEventListener('touchstart',wake,{passive:true});
+  vp.addEventListener('contextmenu',function(e){e.preventDefault();});
+  v.addEventListener('contextmenu',function(e){e.preventDefault();});
+  v.addEventListener('dragstart',function(e){e.preventDefault();});
+  vp.addEventListener('click',function(e){
+    if(e.target.closest&&(e.target.closest('button')||e.target.classList.contains('vp-seek')))return;
+    toggle();
+  });
+  vp.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();}
+    else if(e.key==='ArrowRight'&&v.duration){v.currentTime=Math.min(v.duration,v.currentTime+5);}
+    else if(e.key==='ArrowLeft'){v.currentTime=Math.max(0,v.currentTime-5);}
+  });
+  vp.tabIndex=0;
+  toggle();
+  return vp;
+}
+
+let current = null;
+function openPlayer(l, btn){
+  if (current){ current.remove(); }
+  const box = el("div", "player");
+  box.appendChild(buildHardPlayer(l.video, l.poster || ""));
+  const cap = el("div", "cap");
+  cap.appendChild(el("span", null, `الدرس ${l.n} — ${l.title} · ${l.dur}`));
+  const acts = el("div", "acts");
+  const dl = el("a", null, "تحميل");
+  dl.href = l.video; dl.setAttribute("download", "");
+  acts.appendChild(dl);
+  const sh = el("a", "share", "شير");
+  sh.href = "#";
+  sh.addEventListener("click", async (ev) => {
+    ev.preventDefault();
+    const url = new URL(l.video, location.href).href;
+    const data = {title: `الدرس ${l.n} — ${l.title}`, text: "درس ICT رابعة ابتدائي — منصة السلامة", url};
+    if (navigator.share){ try { await navigator.share(data); return; } catch(e){} }
+    try { await navigator.clipboard.writeText(url); sh.textContent = "اتنسخ اللينك"; }
+    catch(e){ window.prompt("انسخ اللينك:", url); }
+  });
+  acts.appendChild(sh);
+  cap.appendChild(acts);
+  box.appendChild(cap);
+  btn.closest(".lesson").after(box);
+  current = box;
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function renderScience(root){
+  SCI.forEach(ch => {
+    const u = el("div", "unit");
+    const h = el("div", "unit-head");
+    h.appendChild(el("h2", null, `${ch.ch} — ${ch.title}`));
+    h.appendChild(el("span", "pages", ch.pages));
+    h.appendChild(el("span", "bar"));
+    u.appendChild(h);
+    ch.lessons.forEach((l, i) => u.appendChild(lessonRow(l, "sci-" + (SCI.indexOf(ch) + 1) + "-" + (i + 1))));
+    root.appendChild(u);
+  });
+}
+
+function renderSocial(root){
+  SST.forEach(un => {
+    const u = el("div", "unit");
+    const h = el("div", "unit-head");
+    h.appendChild(el("h2", null, `${un.unit} — ${un.title}`));
+    h.appendChild(el("span", "bar"));
+    u.appendChild(h);
+    un.lessons.forEach((l, i) => u.appendChild(lessonRow(l, "sst-" + (SST.indexOf(un) + 1) + "-" + (i + 1))));
+    root.appendChild(u);
+  });
+}
+
+function renderPrep1(root){
+  PREP1.forEach((un, ui) => {
+    const u = el("div", "unit");
+    const h = el("div", "unit-head");
+    h.appendChild(el("h2", null, `${un.unit} — ${un.title}`));
+    h.appendChild(el("span", "bar"));
+    u.appendChild(h);
+    un.lessons.forEach((l, i) => u.appendChild(lessonRow(l, "prep1-" + (ui + 1) + "-" + (i + 1))));
+    root.appendChild(u);
+  });
+}
+
+function renderICT(root){
+  ICT.forEach(un => {
+    const u = el("div", "unit");
+    const h = el("div", "unit-head");
+    h.appendChild(el("h2", null, `${un.unit} — ${un.title}`));
+    h.appendChild(el("span", "bar"));
+    u.appendChild(h);
+    un.lessons.forEach(l => u.appendChild(lessonRow(l)));
+    root.appendChild(u);
+  });
+}
+
+renderScience(document.getElementById("p-sci"));
+renderSocial(document.getElementById("p-sst"));
+renderICT(document.getElementById("p-ict"));
+renderPrep1(document.getElementById("p-prep1"));
+
+const tabs = [["tab-sci","p-sci"],["tab-sst","p-sst"],["tab-ict","p-ict"],["tab-prep1","p-prep1"]];
+tabs.forEach(([tb, pn]) => {
+  document.getElementById(tb).addEventListener("click", () => {
+    tabs.forEach(([a, b]) => {
+      const on = a === tb;
+      document.getElementById(a).setAttribute("aria-selected", on);
+      document.getElementById(b).hidden = !on;
+    });
+    if (current){ current.remove(); current = null; }
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+});
+
+function openFromHash(){
+  const m = (location.hash || "").replace("#", "").match(/^(sci|sst|prep1)-(\d+)-(\d+)$/);
+  if (!m) return;
+  const row = document.getElementById(m[1] + "-" + m[2] + "-" + m[3]);
+  if (!row) return;
+  const tab = document.getElementById(m[1] === "sst" ? "tab-sst" : (m[1] === "prep1" ? "tab-prep1" : "tab-sci"));
+  if (tab && tab.getAttribute("aria-selected") !== "true") tab.click();
+  const btn = row.querySelector("button");
+  if (btn) btn.click();
+  row.scrollIntoView({block: "center"});
+}
+window.addEventListener("hashchange", openFromHash);
+openFromHash();
+</script>
+</body>
+</html>
